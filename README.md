@@ -1,6 +1,6 @@
 # Tarea 3 de Inteligencia Artificial
 
-La plantilla `Tarea3.ipynb` reúne la comprobación inicial del dataset y los apartados de la rúbrica. Héctor desarrolla los modelos y redacta sus justificaciones y el análisis en celdas Markdown.
+`Tarea3.ipynb` reúne la preparación del dataset, el entrenamiento de ambas CNN y su comparación. El equipo completa la autoría, las justificaciones del diseño y el análisis en celdas Markdown.
 
 ## Abrir el notebook
 
@@ -20,7 +20,7 @@ Inicia Jupyter desde esa misma carpeta.
 jupyter notebook Tarea3.ipynb
 ```
 
-`requirements.txt` fija las versiones base de Jupyter. Cuando incorpores las bibliotecas del proyecto, registra sus versiones para poder repetir la ejecución.
+`requirements.txt` fija las versiones de Jupyter y de las bibliotecas del experimento. El notebook guarda los índices en `checkpoints/particiones.csv` y las métricas por época en `checkpoints/historial.csv`. Usa CUDA o Metal cuando están disponibles. La ejecución de las ocho configuraciones puede demorar considerablemente en CPU.
 
 ## Verificar y entregar
 
