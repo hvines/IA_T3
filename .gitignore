@@ -1,0 +1,15 @@
+/fish_image
+/fish_image.zip
+
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+__pycache__/
+*.py[cod]
+
+checkpoints/
+*.ckpt
+*.keras
+*.h5
+*.pt
+*.pth
