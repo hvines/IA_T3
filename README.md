@@ -1,6 +1,22 @@
 # Tarea 3 de Inteligencia Artificial
 
-`Tarea3.ipynb` reúne la preparación del dataset, el entrenamiento de ambas CNN y su comparación. El equipo completa la autoría, las justificaciones del diseño y el análisis en celdas Markdown.
+En [Tarea3.ipynb](Tarea3.ipynb) se entrenaron y compararon dos redes neuronales convolucionales (CNN) para clasificar imágenes submarinas de peces del conjunto Fish4Knowledge. [Fuente del dataset](https://groups.inf.ed.ac.uk/vision/DATASETS/FISH4KNOWLEDGE/WEBSITE/GROUNDTRUTH/RECOG/)
+
+## Qué se hizo en el notebook
+
+1. **Exploración y preparación de los datos.** Se revisaron 27.370 imágenes de 23 clases. Se dividieron en entrenamiento, validación y prueba con proporciones aproximadas de 70 %, 15 % y 15 %. Las imágenes de una misma trayectoria y las copias idénticas quedaron juntas para evitar cruces entre conjuntos. Las entradas se ajustaron a 64 × 64 píxeles conservando la relación de aspecto mediante relleno.
+2. **Entrenamiento de la CNN base.** Se evaluaron cuatro configuraciones que variaron la profundidad, la tasa de aprendizaje o el tamaño del lote. Por pérdida de validación se eligió la red de tres bloques convolucionales con 32, 64 y 128 filtros.
+3. **Entrenamiento con dropout.** Sobre la CNN seleccionada se probaron tasas de 0,25 y 0,50 después del último *pooling* o después de la capa densa. La menor pérdida de validación se obtuvo con una tasa de 0,25 después del último *pooling*. Cada una de las ocho configuraciones se entrenó durante 30 épocas y se conservó su mejor época según validación.
+4. **Evaluación y conclusiones.** Se evaluaron ambos modelos en el mismo conjunto de prueba. El notebook incluye las curvas de pérdida y *accuracy*, las matrices de confusión y una discusión del sobreajuste observado en ambas CNN.
+
+## Resultados en prueba
+
+| Modelo | Accuracy | F1 macro |
+|---|---:|---:|
+| CNN base | 94,74 % | 61,65 % |
+| CNN con dropout | 94,71 % | 63,05 % |
+
+La variante con dropout mantuvo un *accuracy* similar y obtuvo un F1 macro 1,40 puntos porcentuales mayor en esta partición.
 
 ## Abrir el notebook
 
@@ -12,7 +28,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Coloca `fish_image/` junto al notebook, con una carpeta por clase. En la carpeta local de la tarea, la copia original está un nivel por encima del repositorio. Puedes enlazarla con `ln -s ../fish_image fish_image` si la ruta `fish_image` todavía no existe. En un clon nuevo, extrae el ZIP provisto por el curso para obtener esa misma estructura. Git excluye tanto el dataset como el ZIP. [Fuente del dataset](https://groups.inf.ed.ac.uk/vision/DATASETS/FISH4KNOWLEDGE/WEBSITE/GROUNDTRUTH/RECOG/)
+Extrae el dataset del curso y coloca `fish_image/` junto al notebook, con una carpeta por clase. Si el dataset ya está un nivel por encima del repositorio, puedes enlazarlo con `ln -s ../fish_image fish_image`.
 
 Inicia Jupyter desde esa misma carpeta.
 
@@ -20,16 +36,12 @@ Inicia Jupyter desde esa misma carpeta.
 jupyter notebook Tarea3.ipynb
 ```
 
-`requirements.txt` fija las versiones de Jupyter y de las bibliotecas del experimento. El notebook guarda los índices en `checkpoints/particiones.csv` y las métricas por época en `checkpoints/historial.csv`. Usa CUDA o Metal cuando están disponibles. La ejecución de las ocho configuraciones puede demorar considerablemente en CPU.
+El notebook guarda los índices de las particiones en `checkpoints/particiones.csv` y las métricas por época en `checkpoints/historial.csv`. El entrenamiento usa CUDA o Metal cuando están disponibles y puede tardar considerablemente en CPU.
 
-## Verificar y entregar
+## Verificar la ejecución
 
-Completa tu nombre, las celdas de trabajo y el análisis en Markdown. Actualiza la declaración de IA según el uso efectivo. Reinicia el kernel, ejecuta todas las celdas y guarda el notebook con sus salidas. También puedes verificar la ejecución completa desde el entorno activado.
+Para verificar desde la terminal que todas las celdas se ejecutan en un kernel nuevo, usa el entorno activado.
 
 ```sh
 jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --stdout Tarea3.ipynb > /dev/null
 ```
-
-El plan se organizó para trabajo individual. Los PDF adjuntos indican grupos de dos o tres y el ejemplo de nombre de la rúbrica termina en `_Tarea1.ipynb`. Verifica en Canvas la modalidad y el nombre de archivo vigentes antes de entregar. Si Canvas confirma la modalidad individual y omite el formato, usa `Nombre_Apellido_Tarea1.ipynb`.
-
-El plazo indicado en el enunciado es el domingo **29 de noviembre de 2026 a las 23:59**, hora de Santiago. Sube a Canvas el notebook y un video de **hasta 15 minutos** que muestre el desarrollo, los resultados y el análisis. Comprueba que se registre la entrega.
